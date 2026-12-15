@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>A little something for Kath 💗</title>
+<style>
+:root{--pink:#e987ad;--deep:#b94d7a;--ink:#583b4a;--cream:#fffafd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+background:radial-gradient(circle at 15% 10%,#ffe0ec 0,transparent 34%),radial-gradient(circle at 90% 85%,#f9d9e8 0,transparent 35%),linear-gradient(135deg,#fff8fb,#fff0f5);
+display:flex;align-items:center;justify-content:center;padding:22px;overflow-x:hidden}
+.floaties{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.floater{position:absolute;bottom:-12vh;left:var(--x);font-size:var(--size);opacity:0;
+animation:floatUp var(--duration) linear var(--delay) infinite;filter:drop-shadow(0 3px 5px #d88eae55)}
+@keyframes floatUp{
+  0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.8);opacity:0}
+  12%{opacity:.78}
+  50%{transform:translate3d(var(--drift),-58vh,0) rotate(18deg) scale(1.08);opacity:.72}
+  88%{opacity:.65}
+  100%{transform:translate3d(calc(var(--drift) * -0.45),-115vh,0) rotate(35deg) scale(.9);opacity:0}
+}
+.card{z-index:1;width:min(100%,520px);min-height:520px;background:rgba(255,255,255,.86);border:1px solid #f8dce8;border-radius:28px;
+box-shadow:0 18px 55px rgba(174,91,127,.13);padding:clamp(24px,6vw,42px);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.sparkle{font-size:22px;margin-bottom:12px}
+h1{font-size:clamp(27px,7vw,38px);line-height:1.15;margin:8px 0 16px;color:#9e456d}
+p{font-size:17px;line-height:1.7;margin:8px 0 18px;max-width:410px}
+.small{font-size:14px;color:#987989}
+button{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#e98db2,#d96e9b);color:white;font-size:16px;font-weight:650;cursor:pointer;box-shadow:0 8px 18px #e8a6c1aa;transition:transform .15s,filter .15s;margin:7px}
+button:hover{filter:brightness(1.03);transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button.secondary{background:#fff0f6;color:#a44c75;box-shadow:none;border:1px solid #f3c8da}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hidden{display:none!important}
+.heart-button{background:transparent;box-shadow:none;padding:8px;margin:10px 0 16px;font-size:92px;line-height:1;filter:drop-shadow(0 8px 10px #e7a1bd77);animation:beat 1.25s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.gift{font-size:74px;margin:12px;cursor:pointer;border:0;background:transparent;box-shadow:none;filter:drop-shadow(0 8px 10px #e7a1bd66)}
+.footer{margin-top:22px;font-size:12px;color:#b18b9d}
+.progress{display:flex;gap:6px;margin:0 0 22px}
+.progress span{height:5px;width:27px;border-radius:9px;background:#f5d9e5}
+.progress span.on{background:#dc80a6}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="floaties" aria-hidden="true" id="floaties"></div>
+<main class="card" aria-live="polite">
+  <div class="progress" id="progress"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+  <div class="sparkle">🌷 ✨ 🌷</div>
+  <section id="screen" class="fade">
+    <h1>Just for you, Kath! 💗</h1>
+    <p>I made a little something for you. It's nothing big, just a tiny surprise with lots of thought behind it. Hehe! 🥹</p>
+    <button id="start">Open your surprise ✨</button>
+  </section>
+  <div class="footer">made with a little extra thought ♡</div>
+</main>
+<script>
+(() => {
+ const floatLayer=document.getElementById('floaties');
+ const floatingEmojis=['💗','💕','✨','🌸','💖','🦋','🌷','💝'];
+ for(let i=0;i<16;i++){
+   const el=document.createElement('span');
+   el.className='floater';
+   el.textContent=floatingEmojis[i%floatingEmojis.length];
+   el.style.setProperty('--x',`${(i*37+7)%96}%`);
+   el.style.setProperty('--size',`${18+(i%4)*7}px`);
+   el.style.setProperty('--duration',`${11+(i%6)*2}s`);
+   el.style.setProperty('--delay',`${-(i%9)*1.7}s`);
+   el.style.setProperty('--drift',`${((i%5)-2)*34}px`);
+   floatLayer.appendChild(el);
+ }
+ const screen=document.getElementById('screen');
+ const bars=[...document.querySelectorAll('#progress span')];
+ let step=0, answer='YES, absolutely! 😭', openedHeart=false;
+ function render(html,n=step){step=n;bars.forEach((b,i)=>b.classList.toggle('on',i<=step));screen.classList.remove('fade');void screen.offsetWidth;screen.classList.add('fade');screen.innerHTML=html;}
+ function page1(){render(`<h1>Just for you, Kath! 💗</h1><p>I made a little something for you. It's nothing big, just a tiny surprise with lots of thought behind it. Hehe! 🥹</p><button data-go="2">Open your surprise ✨</button>`,0);}
+ function page2(){render(`<h1>A little question...</h1><p>Did my McDonald's surprise make your cravings even worse? HAHAHA 😭🍟🍩🥺</p><div class="choices"><button data-answer="YES, absolutely! 😭" data-go="3">YES, absolutely! 😭</button><button class="secondary" data-answer="Just a little bit 🤭" data-go="3">Just a little bit 🤭</button></div>`,1);}
+ function page3(){const msg=answer.startsWith('YES')?'I knew it! My little surprise made the cravings even stronger. 😭':'Okay, at least I made them a tiny bit better! Hehe. 🤭';render(`<h1>Oh nooo! 😭</h1><p>${msg}</p><p>My original plan was simply to make you smile. Looks like I need a better plan! 😂</p><button data-go="4">I have one more little thing 💝</button>`,2);}
+ function page4(){openedHeart=false;render(`<h1>A tiny gift for you!</h1><p>There's a little something waiting here. Tap the heart to open it. 💗</p><button class="heart-button" id="heart" aria-label="Open the heart">💗</button><p class="small" id="hint">Tap the heart to open</p><div id="reveal" class="hidden"><h1>Surprise, Kath! 💝</h1><p>Here's a little reminder that you deserve kindness, happy moments, and all the small things that make you smile. ❤️</p><button data-go="5">One last thing…</button></div>`,3);}
+ function page5(){render(`<h1>Forgive me, Kath? 🥺</h1><p>I really did mean it as a sweet little surprise. I hope it brought you at least a small smile, even if it made those cravings stronger. 😅</p><p>And honestly, I'm glad I got to make this little thing for you. You deserve thoughtful moments and reasons to smile. 💗</p><button id="forgive">Forgive me, Kath? 🥺</button>`,4);}
+ function ending(){bars.forEach(b=>b.classList.add('on'));render(`<div class="sparkle">🌸 💗 🌸</div><h1>Yayyy! 🥹💗</h1><p>Thank you, Kath. That genuinely means a lot to me.</p><p>I hope this little surprise made you smile. I'm really happy I could share a small moment of happiness with you. Keep being your lovely self. ❤️</p><p class="small">A little smile sent your way. ✨</p>`,4);}
+ document.getElementById('start').addEventListener('click',page2);
+ screen.addEventListener('click',e=>{
+   const btn=e.target.closest('button'); if(!btn)return;
+   if(btn.id==='heart'){
+     if(openedHeart)return;
+     openedHeart=true;
+     const reveal=document.getElementById('reveal'), hint=document.getElementById('hint');
+     if(reveal)reveal.classList.remove('hidden');
+     if(hint)hint.textContent='A little something, just for you 💗';
+     btn.textContent='💖'; btn.style.animation='none';
+     return;
+   }
+   if(btn.dataset.answer)answer=btn.dataset.answer;
+   if(btn.dataset.go){const n=Number(btn.dataset.go);({2:page2,3:page3,4:page4,5:page5}[n])();}
+   if(btn.id==='forgive')ending();
+ });
+})();
+</script>
+</body>
+</html>
